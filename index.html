@@ -9,7 +9,6 @@
     <title>Graph Mamba: Rethinking Graph Learning</title>
     <!-- Load Fonts & Styles similar to Distill -->
     <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700|Roboto:300,400,700&display=swap" rel="stylesheet">
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <!-- D3.js and 3D Force Graph -->
     <script src="//unpkg.com/3d-force-graph"></script>
@@ -1365,9 +1364,7 @@ window.addEventListener('scroll', () => {
 </div>
 
 <p style="margin-top: 2rem; font-size: var(--text-lg); color: var(--text-secondary);">
-    This elegant design achieves <strong>state-of-the-art performance</strong> on long-range and large-scale graph benchmarks 
-    with <strong>linear complexity</strong> O(N) — compared to O(N²) for Graph Transformers — 
-    while using significantly less memory.
+    This tutorial prototype uses a <strong>linear-time scan</strong> O(L) over token sequence length L (avoiding pairwise attention across all nodes) and reaches <code>val_acc = 0.6780</code> on the Cora validation split after 5 epochs.
 </p>
 </section>
 
@@ -1378,7 +1375,7 @@ window.addEventListener('scroll', () => {
             <div><strong>Accuracy:</strong> 0.6780</div>
             <div><strong>Macro Precision:</strong> 0.6945</div>
             <div><strong>Macro Recall:</strong> 0.6737</div>
-            <div><strong>Macro F1:</strong> 0.6839</div>
+            <div><strong>Macro F1:</strong> 0.6839 <span style="color:#666; font-size:0.9em;">(prior run, harmonic mean of macro P/R)</span></div>
         </div>
 
         <div style="display:flex; gap:14px; margin-top:16px; justify-content:center; flex-wrap:wrap;">
@@ -1399,7 +1396,7 @@ window.addEventListener('scroll', () => {
             <div class="viz-controls">
                 <strong>Predicted classes</strong><br>
                 <span style="color:#666;">Drag to rotate • Scroll to zoom</span>
-                <div id="cora-classified-status" style="margin-top:6px; color:#444; font-size:12px;">Loading cora_visualization.json…</div>
+                <div id="cora-classified-status" style="margin-top:6px; color:#444; font-size:12px;">Loading cora_visualization_pred.json…</div>
             </div>
         </div>
         <div class="figure-caption">
