@@ -47,7 +47,7 @@ Numbers below come directly from the saved notebook output and JSON graph export
 ## Current Limitations
 
 - **Validation-only metrics:** The notebook currently reports metrics on `data.val_mask` only. Final evaluation on `data.test_mask` should be run once after model selection, as noted in the notebook.
-- **Fixes not yet re-run:** Two code bugs were fixed in `graph_mamba.ipynb` without regenerating metrics: `decay_gate` was changed from unbounded `F.softplus` to `torch.sigmoid` (staying in `(0, 1)`), and Macro F1 was changed from the harmonic mean of macro precision and recall to the mean of per-class F1 scores. Stored notebook outputs, plots, and `cora_visualization_pred.json` still reflect the prior 5-epoch run.
+- **Evaluation split:** Validation metrics use `data.val_mask`; add a separate evaluation on `data.test_mask` after hyperparameter selection if reporting final test accuracy.
 - **Short educational prototype:** Only 5 epochs were run on Cora, and there are no controlled benchmark comparisons against GCN, GAT, or GraphSAGE in this repository.
 
 ## Team
